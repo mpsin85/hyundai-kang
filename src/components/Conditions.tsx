@@ -1,6 +1,18 @@
 import { CalendarDays, ArrowRight } from 'lucide-react';
 import { CONDITIONS } from '@/data/site';
 
+function highlightInterestFree(condition: string) {
+  return condition.split(/(무이자)/g).map((part: string, index: number) =>
+    part === '무이자' ? (
+      <span key={`${part}-${index}`} className="font-bold text-red-600">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 export default function Conditions() {
   return (
     <section id="conditions" className="bg-neutral-50 py-20 sm:py-24">
@@ -39,7 +51,9 @@ export default function Conditions() {
                       </span>
                     </div>
                   </td>
-                  <td className="px-5 py-5 text-sm text-neutral-600 sm:px-7">{c.condition}</td>
+                  <td className="px-5 py-5 text-sm text-neutral-600 sm:px-7">
+                    {highlightInterestFree(c.condition)}
+                  </td>
                 </tr>
               ))}
             </tbody>

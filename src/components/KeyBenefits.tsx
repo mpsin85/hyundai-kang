@@ -27,7 +27,13 @@ export default function KeyBenefits() {
               <span className="hyundai-serif text-4xl font-bold text-neutral-200 transition group-hover:text-[#7fc4ee]">
                 0{i + 1}
               </span>
-              <h3 className="mt-4 text-lg font-bold text-neutral-900">{b.title}</h3>
+              <h3
+                className={`mt-4 text-lg font-bold ${
+                  b.title === '60개월 무이자' ? 'text-red-600' : 'text-neutral-900'
+                }`}
+              >
+                {b.title}
+              </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-neutral-500">{b.description}</p>
               <p className="mt-5 inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-600">
                 {b.models}
